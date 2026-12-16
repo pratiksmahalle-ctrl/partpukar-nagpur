@@ -40,6 +40,7 @@ footer{background:var(--blue);color:#fff;text-align:center;padding:24px 16px}
 </style>
 </head>
 <body>
+<div id="setup" class="hide" style="background:#ffe9b0;padding:10px 16px;font-weight:700">Setup needed: add your Apps Script link in index.html (see README).</div>
 <header><b>Part<span>Pukar</span></b>
 <select id="lang" aria-label="Language"><option value="0">English</option><option value="1">हिंदी</option><option value="2">मराठी</option></select></header>
 
@@ -99,26 +100,18 @@ footer{background:var(--blue);color:#fff;text-align:center;padding:24px 16px}
 </form></section>
 
 <section id="dash" class="hide"><h2 data-t="dash"></h2>
-<span class="demo">Demo</span> <span data-t="note"></span>
-<div class="card">
-<strong id="summary"></strong>
+<div class="card"><strong id="summary"></strong>
 <span data-t="since"></span> <div id="timer">00:00</div>
 <div class="steps"><div data-t="s1"></div><div data-t="s2"></div><div data-t="s3"></div><div data-t="s4"></div></div>
-<svg viewBox="0 0 200 200" aria-label="Demo distance radar">
-<circle cx="100" cy="100" r="90" fill="none" stroke="#c8d1dd"/><circle cx="100" cy="100" r="60" fill="none" stroke="#c8d1dd"/><circle cx="100" cy="100" r="30" fill="none" stroke="#c8d1dd"/>
-<circle cx="100" cy="100" r="7" fill="#f26a1b"/><g id="dots"></g></svg>
 <a class="btn alt" id="wa" target="_blank" rel="noopener" data-t="share"></a>
-</div>
+<button type="button" class="btn alt" id="closeReq"></button></div>
 <div id="offers"></div>
-<div class="card hide" id="fit" style="margin-top:12px">
-<strong data-t="fit"></strong>
-<div class="chips">
-<label><input type="checkbox" class="chk"><span data-t="c1"></span></label>
+<div class="card hide" id="fit" style="margin-top:12px"><strong data-t="fit"></strong>
+<div class="chips"><label><input type="checkbox" class="chk"><span data-t="c1"></span></label>
 <label><input type="checkbox" class="chk"><span data-t="c2"></span></label>
-<label><input type="checkbox" class="chk"><span data-t="c3"></span></label>
-</div>
-<button type="button" class="btn" id="go" disabled data-t="dispatch"></button>
-</div></section>
+<label><input type="checkbox" class="chk"><span data-t="c3"></span></label></div>
+<button type="button" class="btn" id="go" disabled data-t="received"></button></div>
+</section>
 
 <section id="supplier"><h2 data-t="sup"></h2>
 <form class="card" id="supForm">
@@ -129,25 +122,62 @@ footer{background:var(--blue);color:#fff;text-align:center;padding:24px 16px}
 <div class="chips">
 <label><input type="checkbox">Bearing</label><label><input type="checkbox">Belt</label><label><input type="checkbox">Sensor</label><label><input type="checkbox">Valve</label><label><input type="checkbox">Motor</label>
 </div>
+<label for="email" data-t="email"></label><input id="email" type="email">
 <label for="swa">WhatsApp</label><input id="swa" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
 <button class="btn" data-t="join"></button>
-<p id="joined" class="hide" role="status"><span class="demo">Demo</span> <span data-t="joined"></span></p>
-</form></section>
+<p id="joined" role="status"></p>
+</form>
+<h2 style="margin-top:30px" data-t="inbox"></h2>
+<form class="card" id="login">
+<label for="lp" data-t="phone"></label><input id="lp" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+<label for="lc" data-t="code"></label><input id="lc" required autocomplete="off">
+<button class="btn" data-t="open"></button>
+<button type="button" class="btn alt hide" id="logout" data-t="logout"></button>
+<p id="who" role="status"></p></form>
+<div id="inbox"></div></section>
+
+<section><h2 data-t="live"></h2><div class="grid">
+<div class="card"><strong data-t="x1"></strong><span id="n1">–</span></div>
+<div class="card"><strong data-t="m3"></strong><span id="n2">–</span></div>
+<div class="card"><strong data-t="x2"></strong><span id="n3">–</span></div>
+<div class="card"><strong data-t="m1"></strong><span id="n4">–</span></div></div></section>
 
 <section><h2 data-t="trust"></h2>
 <div class="grid"><div class="card">✔️<strong data-t="t1"></strong></div><div class="card">🧾<strong data-t="t2"></strong></div><div class="card">🙈<strong data-t="t3"></strong></div></div></section>
 
 <section><h2 data-t="pilot"></h2><div class="card"><strong data-t="pl1"></strong><p data-t="pl2"></p></div></section>
 
-<section><h2 data-t="measure"></h2>
-<div class="grid"><div class="card">⏱️<strong data-t="m1"></strong></div><div class="card">🚚<strong data-t="m2"></strong></div><div class="card">✅<strong data-t="m3"></strong></div><div class="card">📉<strong data-t="m4"></strong></div></div></section>
-
 <footer><b>PartPukar</b> · MIHAN · Hingna · Butibori · Kalmeshwar<br><span data-t="foot"></span></footer>
 <a class="btn sos" href="#request" id="sos">🚨 <span data-t="sos"></span></a>
 
 <script>
+// Paste your Apps Script web app link between the quotes
+const API_URL="";
+
 // Each entry: English | Hindi | Marathi
 const T={
+email:"Email for new-request alerts (optional)|नई रिक्वेस्ट के लिए ईमेल (वैकल्पिक)|नवीन विनंतीसाठी ईमेल (ऐच्छिक)",
+received:"Part received|पार्ट मिल गया|पार्ट मिळाला",
+cancel:"Cancel request|रिक्वेस्ट रद्द करें|विनंती रद्द करा",
+newreq:"Start new request|नई रिक्वेस्ट|नवीन विनंती",
+inbox:"Supplier inbox|सप्लायर इनबॉक्स|पुरवठादार इनबॉक्स",
+code:"Your secret code|आपका गुप्त कोड|तुमचा गुप्त कोड",
+open:"Show requests|रिक्वेस्ट देखें|विनंत्या पहा",
+logout:"Log out|लॉग आउट|लॉग आउट",
+saved:"Registered. Save this code. You can log in after verification:|रजिस्टर हो गया। यह कोड सँभालें। जाँच के बाद लॉग इन करें:|नोंदणी झाली. हा कोड जपून ठेवा. पडताळणीनंतर लॉग इन करा:",
+price:"Price per piece (₹)|प्रति पीस दाम (₹)|प्रति नग किंमत (₹)",
+mins:"Ready for pickup in (minutes)|कितने मिनट में तैयार|किती मिनिटांत तयार",
+note:"Brand or note|ब्रांड या नोट|ब्रँड किंवा टीप",
+offerBtn:"Send offer|ऑफर भेजें|ऑफर पाठवा",
+offered:"Offer sent|ऑफर भेज दिया|ऑफर पाठवली",
+ship:"Mark as sent|भेज दिया|पाठवले म्हणून नोंदवा",
+call:"Call|कॉल करें|कॉल करा",
+none:"Nothing yet|अभी कुछ नहीं|अजून काही नाही",
+wait:"Please wait…|रुकिए…|थांबा…",
+fail:"Could not connect. Try again.|कनेक्ट नहीं हुआ। फिर कोशिश करें।|जोडणी झाली नाही. पुन्हा प्रयत्न करा.",
+live:"Live results|असली आँकड़े|प्रत्यक्ष आकडे",
+x1:"Requests made|कुल रिक्वेस्ट|एकूण विनंत्या",
+x2:"Verified suppliers|जाँचे हुए सप्लायर|पडताळलेले पुरवठादार",
 made:"Made for MIHAN and MIDC Nagpur|मिहान और MIDC नागपुर के लिए|मिहान आणि MIDC नागपूरसाठी",
 hero:"Machine stopped? The part may be just a few km away.|मशीन बंद है? पार्ट कुछ ही किमी दूर हो सकता है।|मशीन बंद आहे? पार्ट काही किमीवरच असू शकतो.",
 tagline:"Ask once, reach everyone nearby.|एक बार पूछें, आसपास सब तक पहुँचें।|एकदा विचारा, जवळच्या सर्वांपर्यंत पोहोचा.",
@@ -181,7 +211,7 @@ u2:"Today|आज|आज",
 u3:"This week|इस हफ्ते|या आठवड्यात",
 area:"Area|क्षेत्र|भाग",
 phone:"Mobile number|मोबाइल नंबर|मोबाईल नंबर",
-send:"Send request (demo)|रिक्वेस्ट भेजें (डेमो)|विनंती पाठवा (डेमो)",
+send:"Send request|रिक्वेस्ट भेजें|विनंती पाठवा",
 dash:"Live request|लाइव रिक्वेस्ट|लाइव्ह विनंती",
 note:"Sample offers. No message is actually sent.|नमूना ऑफर। कोई संदेश असल में नहीं भेजा जाता।|नमुना ऑफर. प्रत्यक्ष संदेश पाठवला जात नाही.",
 since:"Time since request|रिक्वेस्ट के बाद का समय|विनंतीनंतरचा वेळ",
@@ -199,12 +229,12 @@ sup:"Supplier sign-up|सप्लायर रजिस्ट्रेशन|�
 noinv:"No stock list upload needed. Just reply when asked.|स्टॉक लिस्ट नहीं चाहिए। पूछने पर बस जवाब दें।|स्टॉक यादी नको. विचारल्यावर फक्त उत्तर द्या.",
 shop:"Shop or company name|दुकान या कंपनी का नाम|दुकान किंवा कंपनीचे नाव",
 types:"Parts you keep|आप कौन से पार्ट रखते हैं|तुम्ही कोणते पार्ट ठेवता",
-join:"Join (demo)|जुड़ें (डेमो)|सामील व्हा (डेमो)",
+join:"Register|रजिस्टर करें|नोंदणी करा",
 joined:"Form works. Nothing was saved or sent.|फॉर्म चलता है। कुछ सेव या भेजा नहीं गया।|फॉर्म चालतो. काहीही जतन किंवा पाठवले नाही.",
-trust:"Planned trust rules|भरोसे के प्रस्तावित नियम|विश्वासाचे प्रस्तावित नियम",
+trust:"Trust rules|भरोसे के नियम|विश्वासाचे नियम",
 t1:"Verified members|जाँचे हुए सदस्य|पडताळलेले सदस्य",
-t2:"GST bills|GST बिल|GST बिल",
-t3:"Buyer name hidden until a match|मैच तक खरीदार का नाम गुप्त|जुळणीपर्यंत खरेदीदाराचे नाव गुप्त",
+t2:"Supplier number shown only after you confirm|पक्का करने पर ही सप्लायर का नंबर दिखेगा|निश्चित केल्यावरच पुरवठादाराचा नंबर दिसेल",
+t3:"Buyer number hidden until confirmed|पक्का होने तक खरीदार का नंबर गुप्त|निश्चित होईपर्यंत खरेदीदाराचा नंबर गुप्त",
 pilot:"Pilot plan|पायलट योजना|पायलट योजना",
 pl1:"Start: 5–10 factories, 5 dealers, 2 repair shops|शुरुआत: 5–10 फैक्ट्री, 5 डीलर, 2 रिपेयर शॉप|सुरुवात: 5–10 कारखाने, 5 डीलर, 2 दुरुस्ती दुकाने",
 pl2:"Begin in one industrial area, then grow to the others.|एक क्षेत्र से शुरू करें, फिर आगे बढ़ें।|एका भागातून सुरू करा, मग वाढवा.",
@@ -213,18 +243,38 @@ m1:"Time to first offer|पहले ऑफर का समय|पहिल्�
 m2:"Delivery time|डिलीवरी का समय|डिलिव्हरीचा वेळ",
 m3:"Requests filled|पूरी हुई रिक्वेस्ट|पूर्ण झालेल्या विनंत्या",
 m4:"Downtime hours saved|बचे हुए बंद घंटे|वाचलेले बंद तास",
-foot:"Prototype for demonstration.|यह एक प्रदर्शन नमूना है।|हा प्रात्यक्षिक नमुना आहे.",
+foot:"Check every part before fitting it.|लगाने से पहले हर पार्ट जाँचें।|बसवण्यापूर्वी प्रत्येक पार्ट तपासा.",
 sos:"Line stopped? Ask now|लाइन बंद? अभी पूछें|लाइन बंद? आत्ता विचारा"
 };
 const $=id=>document.getElementById(id);
-let L=0,clock,pending=[],offers=[],chosen=null;
+let L=0,me=null,view=null,auth=null,busy=false;
 const t=k=>T[k].split("|")[L];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}}};
+
+async function api(action,data){
+  if(!API_URL)throw new Error("Setup needed: see README");
+  let j;
+  try{j=await (await fetch(API_URL,{method:"POST",body:JSON.stringify({action,...data})})).json()}
+  catch(e){throw new Error(t("fail"))}
+  if(!j.ok)throw new Error(j.error);
+  return j;
+}
+// Runs one user action and blocks double taps
+async function run(fn){
+  if(busy)return;busy=true;document.body.style.cursor="wait";
+  try{await fn()}catch(e){alert(e.message)}
+  busy=false;document.body.style.cursor="";
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function button(label,fn){const b=el("button",label,"btn");b.type="button";b.onclick=()=>run(fn);return b}
+function call(p){const a=el("a",t("call")+" "+p,"btn alt");a.href="tel:+91"+p;return a}
 
 function translate(){
   L=+$("lang").value;
   document.documentElement.lang=["en","hi","mr"][L];
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
-  drawOffers();
+  drawBuyer();drawInbox();
 }
 $("lang").onchange=translate;
 
@@ -232,10 +282,24 @@ $("rate").oninput=$("hrs").oninput=()=>{
   $("loss").textContent="₹"+(Math.max(0,$("rate").value)*Math.max(0,$("hrs").value)).toLocaleString("en-IN");
 };
 
-$("photo").onchange=e=>{
-  const f=e.target.files[0];
-  $("preview").classList.toggle("hide",!f);
-  if(f)$("preview").src=URL.createObjectURL(f);
+let photo="";
+// Shrinks the photo so it fits in one spreadsheet cell
+$("photo").onchange=async e=>{
+  const f=e.target.files[0];photo="";
+  if(f){
+    try{
+      const img=await createImageBitmap(f),c=document.createElement("canvas");
+      for(let size=640;size>=200;size-=110){
+        const s=Math.min(1,size/Math.max(img.width,img.height));
+        c.width=img.width*s;c.height=img.height*s;
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        const d=c.toDataURL("image/jpeg",.6);
+        if(d.length<=45000){photo=d;break}
+      }
+    }catch(err){alert("Could not read this photo. Try a JPG.");e.target.value=""}
+  }
+  $("preview").classList.toggle("hide",!photo);
+  if(photo)$("preview").src=photo;
 };
 
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -249,55 +313,108 @@ else $("mic").onclick=()=>{
 
 function step(n){document.querySelectorAll(".steps div").forEach((d,i)=>d.classList.toggle("on",i<n))}
 
-function drawOffers(){
+function drawBuyer(){
+  $("dash").classList.toggle("hide",!view);
+  if(!view)return;
+  const done=view.status==="delivered"||view.status==="cancelled";
+  $("summary").textContent=`${view.part||"📷"} × ${view.qty} · ${view.area} · ${view.status}`;
+  step({open:view.offers.length?2:1,confirmed:3,dispatched:4,delivered:4}[view.status]||0);
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(`PART NEEDED: ${view.part||"see PartPukar"}, Qty ${view.qty}, ${view.area}. ${location.href.split("#")[0]}#supplier`);
+  $("closeReq").textContent=t(done?"newreq":"cancel");
+  $("closeReq").classList.toggle("hide",view.status==="confirmed"||view.status==="dispatched");
+  $("fit").classList.toggle("hide",!(view.status==="confirmed"||view.status==="dispatched"));
   $("offers").textContent="";
-  offers.forEach((o,i)=>{
-    const c=document.createElement("div");
-    c.className="card offer";
-    c.innerHTML=`<span class="demo">Demo</span><strong>${o.name}</strong>₹${o.price} × ${o.qty} · ${o.km} km · pickup ${o.min} min<br>`;
-    const b=document.createElement("button");
-    b.className="btn";
-    b.textContent=(chosen===i?"✓ ":"")+t("s3");
-    b.disabled=chosen!==null;
-    b.onclick=()=>{chosen=i;step(3);$("fit").classList.remove("hide");drawOffers()};
-    c.appendChild(b);
-    $("offers").appendChild(c);
+  if(!view.offers.length)$("offers").append(el("p",t("none")));
+  view.offers.forEach(o=>{
+    const c=el("div",undefined,"card offer");
+    c.append(el("strong",o.shop),el("div",`₹${o.price} × ${view.qty} · ${o.area} · ${o.minutes} min ${o.note}`));
+    if(o.chosen)c.append(el("div","✓ "+t("s3")),call(o.phone));
+    else if(view.status==="open")c.append(button(t("s3"),async()=>{await api("accept",{...me,offerId:o.id});await refreshBuyer()}));
+    $("offers").append(c);
   });
 }
+async function refreshBuyer(){if(me){view=await api("status",me);drawBuyer()}}
 
 $("req").onsubmit=e=>{
   e.preventDefault();
-  clearInterval(clock);pending.forEach(clearTimeout);
-  offers=[];chosen=null;pending=[];
-  const part=$("part").value.trim()||"Part (see photo)",qty=$("qty").value,area=$("area").value;
-  $("summary").textContent=`${part} × ${qty} · ${area}`;
-  $("wa").href="https://wa.me/?text="+encodeURIComponent(`PART NEEDED: ${part}, Qty ${qty}, Area ${area}. Call ${$("phone").value}`);
-  $("dash").classList.remove("hide");
-  $("fit").classList.add("hide");
-  document.querySelectorAll(".chk").forEach(c=>c.checked=false);
-  $("go").disabled=true;
-  $("dots").textContent="";
-  drawOffers();step(1);
-  const start=Date.now();
-  const tick=()=>{const s=Math.floor((Date.now()-start)/1000);$("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
-  tick();clock=setInterval(tick,1000);
-  [["Demo Dealer A",450,3,20,130,70],["Demo Repair Shop B",390,6,35,60,135],["Demo Factory Store C",420,8,45,165,150]].forEach((d,i)=>{
-    pending.push(setTimeout(()=>{
-      offers.push({name:d[0],price:d[1],km:d[2],min:d[3],qty});
-      $("dots").insertAdjacentHTML("beforeend",`<circle cx="${d[4]}" cy="${d[5]}" r="6" fill="#1b7f4b"/><text x="${d[4]}" y="${d[5]-10}" font-size="11" text-anchor="middle">${d[2]} km</text>`);
-      step(chosen===null?2:3);drawOffers();
-    },2000*(i+1)));
+  if(me&&view&&!["delivered","cancelled"].includes(view.status)&&!confirm("Replace the request shown on this phone?"))return;
+  run(async()=>{
+    const r=await api("request",{phone:$("phone").value,part:$("part").value,qty:$("qty").value,area:$("area").value,
+      urgency:document.querySelector('input[name=urg]:checked').value,photo});
+    me={id:r.id,key:r.key};store.set("pp_req",me);
+    $("req").reset();photo="";$("preview").classList.add("hide");
+    await refreshBuyer();$("dash").scrollIntoView();
   });
-  $("dash").scrollIntoView();
 };
-
+$("closeReq").onclick=()=>run(async()=>{
+  if(!["delivered","cancelled"].includes(view.status))await api("close",me);
+  me=view=null;store.set("pp_req",null);drawBuyer();$("request").scrollIntoView();
+});
 document.querySelectorAll(".chk").forEach(c=>c.onchange=()=>{
   $("go").disabled=![...document.querySelectorAll(".chk")].every(x=>x.checked);
 });
-$("go").onclick=()=>{step(4);clearInterval(clock);$("go").disabled=true};
+$("go").onclick=()=>run(async()=>{
+  await api("close",me);
+  document.querySelectorAll(".chk").forEach(c=>c.checked=false);$("go").disabled=true;
+  await refreshBuyer();loadStats();
+});
+
+let inbox=null;
+const cards={};
+function drawInbox(){
+  $("logout").classList.toggle("hide",!auth);
+  $("who").textContent=inbox?inbox.shop+(inbox.list.length?"":" · "+t("none")):"";
+  const box=$("inbox"),keep=new Set();
+  (inbox?inbox.list:[]).forEach(r=>{
+    const sig=[r.status,r.offered,r.won,L].join();
+    keep.add(r.id);
+    // Unchanged cards are left alone so typing is not wiped by the auto refresh
+    if(cards[r.id]&&cards[r.id].dataset.sig===sig)return;
+    const c=el("div",undefined,"card offer");c.dataset.sig=sig;
+    c.append(el("strong",`${r.urgency==0?"🚨 ":""}${r.part||"📷"} × ${r.qty} · ${r.area}`));
+    if(r.photo){const i=el("img");i.src=r.photo;i.alt="Part";i.style.cssText="max-width:100%;display:block";c.append(i)}
+    if(r.won){c.append(el("div","✓ "+t("s3")),call(r.phone));if(r.status==="confirmed")c.append(button(t("ship"),async()=>{await api("dispatch",{...auth,id:r.id});await refreshInbox()}))}
+    else if(r.offered)c.append(el("div",t("offered")));
+    else{
+      const f=["price","mins","note"].map(k=>{const i=el("input");i.placeholder=t(k);i.setAttribute("aria-label",t(k));if(k!=="note"){i.type="number";i.min=1}i.style.marginTop="6px";return i});
+      c.append(...f,button(t("offerBtn"),async()=>{await api("offer",{...auth,id:r.id,price:f[0].value,minutes:f[1].value,note:f[2].value});await refreshInbox()}));
+    }
+    if(cards[r.id])cards[r.id].replaceWith(c);else box.append(c);
+    cards[r.id]=c;
+  });
+  Object.keys(cards).forEach(id=>{if(!keep.has(id)){cards[id].remove();delete cards[id]}});
+}
+async function refreshInbox(){if(auth){inbox=await api("inbox",auth);drawInbox()}}
+
+$("login").onsubmit=e=>{e.preventDefault();run(async()=>{
+  auth={phone:$("lp").value,code:$("lc").value.trim()};
+  try{await refreshInbox()}catch(err){auth=null;throw err}
+  store.set("pp_sup",auth);
+})};
+$("logout").onclick=()=>{auth=inbox=null;store.set("pp_sup",null);$("login").reset();drawInbox()};
 $("sos").onclick=()=>document.querySelector('input[name=urg][value="0"]').checked=true;
-$("supForm").onsubmit=e=>{e.preventDefault();$("joined").classList.remove("hide")};
+$("supForm").onsubmit=e=>{e.preventDefault();run(async()=>{
+  const types=[...$("supForm").querySelectorAll("input[type=checkbox]:checked")].map(c=>c.parentNode.textContent.trim()).join(", ");
+  const r=await api("register",{shop:$("shop").value,area:$("sarea").value,types,email:$("email").value,phone:$("swa").value});
+  $("joined").textContent=t("saved")+" "+r.code;
+  $("supForm").reset();
+})};
+
+async function loadStats(){
+  try{const s=await api("stats");$("n1").textContent=s.requests;$("n2").textContent=s.delivered;$("n3").textContent=s.suppliers;
+    $("n4").textContent=s.firstOfferMin===null?"–":s.firstOfferMin+" min"}catch(e){}
+}
+setInterval(()=>{
+  if(!view||["delivered","cancelled"].includes(view.status))return;
+  const s=Math.max(0,Math.floor((Date.now()-view.created)/1000));
+  $("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+},1000);
+// Checks for new offers and requests every 20 seconds
+setInterval(()=>{if(document.hidden||busy)return;refreshBuyer().catch(()=>{});refreshInbox().catch(()=>{})},20000);
+me=store.get("pp_req");auth=store.get("pp_sup");
+$("setup").classList.toggle("hide",!!API_URL);
 translate();
+if(API_URL){refreshBuyer().catch(()=>{});refreshInbox().catch(()=>{});loadStats()}
 </script>
 </body>
 </html>
