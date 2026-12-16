@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PartPukar | MIHAN & MIDC Nagpur</title>
+<style>
+:root{--blue:#0b2545;--mid:#13315c;--or:#f26a1b;--bg:#f3f5f8;--ok:#1b7f4b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:#17202c;line-height:1.55;font-size:17px;padding-bottom:80px}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:4px solid var(--or)}
+header b{font-size:1.3rem}header b span{color:var(--or)}
+select,input,textarea{font:inherit;width:100%;padding:12px;border:2px solid #c8d1dd;border-radius:8px;background:#fff}
+header select{width:auto;padding:6px}
+section{max-width:860px;margin:auto;padding:34px 16px}
+.hero{max-width:none;background:linear-gradient(135deg,var(--blue),var(--mid));color:#fff;text-align:center}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.2;margin:10px 0}
+h2{color:var(--blue);margin-bottom:14px;border-left:6px solid var(--or);padding-left:10px}
+.tag{color:#ffb27d;font-weight:700}
+.btn{display:inline-block;font:inherit;font-weight:700;border:0;border-radius:8px;padding:14px 20px;margin:6px;background:var(--or);color:#161616;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 8px #0b254518;color:#17202c}
+.card strong{display:block;color:var(--blue)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;border:2px solid #c8d1dd;background:#fff;border-radius:30px;padding:8px 14px}
+.chips input{width:auto;margin-right:6px}
+.demo{display:inline-block;background:#ffe9b0;color:#5c4300;border-radius:4px;padding:0 8px;font-size:.8rem;font-weight:700}
+.steps{display:flex;gap:4px;margin:14px 0}
+.steps div{flex:1;text-align:center;font-size:.8rem;border-top:6px solid #c8d1dd;padding-top:6px}
+.steps .on{border-color:var(--ok);font-weight:700}
+#timer,#loss{font-size:2rem;font-weight:800;color:var(--or)}
+svg{width:100%;max-width:300px;display:block;margin:12px auto}
+.offer{margin-top:10px;border-left:6px solid var(--ok)}
+.hide{display:none}
+.sos{position:fixed;bottom:12px;left:12px;right:12px;max-width:420px;margin:auto;text-align:center;box-shadow:0 4px 14px #0005;z-index:6}
+footer{background:var(--blue);color:#fff;text-align:center;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><b>Part<span>Pukar</span></b>
+<select id="lang" aria-label="Language"><option value="0">English</option><option value="1">हिंदी</option><option value="2">मराठी</option></select></header>
+
+<section class="hero">
+<p class="tag" data-t="made"></p>
+<h1 data-t="hero"></h1>
+<p data-t="tagline"></p>
+<a class="btn" href="#request" data-t="need"></a>
+<a class="btn alt" href="#supplier" data-t="have"></a>
+<div class="grid" style="max-width:820px;margin:20px auto 0">
+<div class="card">🏭⛔<strong data-t="v1"></strong></div>
+<div class="card">📦❓<strong data-t="v2"></strong></div>
+<div class="card">📣🤝<strong data-t="v3"></strong></div>
+<div class="card">🏭✅<strong data-t="v4"></strong></div>
+</div>
+</section>
+
+<section><h2 data-t="problem"></h2>
+<div class="grid">
+<div class="card">💸<strong data-t="p1"></strong></div>
+<div class="card">📅<strong data-t="p2"></strong></div>
+<div class="card">👷<strong data-t="p3"></strong></div>
+</div>
+<div class="card" style="margin-top:14px">
+<strong data-t="calc"></strong>
+<label for="rate" data-t="rate"></label><input id="rate" type="number" min="0" placeholder="₹">
+<label for="hrs" data-t="hrs"></label><input id="hrs" type="number" min="0">
+<p id="loss">₹0</p>
+</div></section>
+
+<section><h2 data-t="how"></h2>
+<div class="grid">
+<div class="card">1 📷<strong data-t="h1"></strong></div>
+<div class="card">2 📢<strong data-t="h2"></strong></div>
+<div class="card">3 💬<strong data-t="h3"></strong></div>
+<div class="card">4 🔍<strong data-t="h4"></strong></div>
+<div class="card">5 🛵<strong data-t="h5"></strong></div>
+</div></section>
+
+<section id="request"><h2 data-t="form"></h2>
+<form class="card" id="req">
+<label for="photo" data-t="photo"></label><input id="photo" type="file" accept="image/*" capture="environment">
+<img id="preview" class="hide" alt="Part preview" style="max-width:160px;margin-top:8px">
+<label for="part" data-t="part"></label><input id="part" placeholder="6205 bearing / V-belt B52">
+<button type="button" class="btn alt" id="mic">🎤 <span data-t="speak"></span></button>
+<label for="qty" data-t="qty"></label><input id="qty" type="number" min="1" value="1" required>
+<label data-t="urg"></label>
+<div class="chips">
+<label><input type="radio" name="urg" value="0" checked><span data-t="u1"></span></label>
+<label><input type="radio" name="urg" value="1"><span data-t="u2"></span></label>
+<label><input type="radio" name="urg" value="2"><span data-t="u3"></span></label>
+</div>
+<label for="area" data-t="area"></label>
+<select id="area"><option>MIHAN</option><option>Hingna MIDC</option><option>Butibori MIDC</option><option>Kalmeshwar MIDC</option></select>
+<label for="phone" data-t="phone"></label><input id="phone" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+<button class="btn" style="width:100%;margin:16px 0 0" data-t="send"></button>
+</form></section>
+
+<section id="dash" class="hide"><h2 data-t="dash"></h2>
+<span class="demo">Demo</span> <span data-t="note"></span>
+<div class="card">
+<strong id="summary"></strong>
+<span data-t="since"></span> <div id="timer">00:00</div>
+<div class="steps"><div data-t="s1"></div><div data-t="s2"></div><div data-t="s3"></div><div data-t="s4"></div></div>
+<svg viewBox="0 0 200 200" aria-label="Demo distance radar">
+<circle cx="100" cy="100" r="90" fill="none" stroke="#c8d1dd"/><circle cx="100" cy="100" r="60" fill="none" stroke="#c8d1dd"/><circle cx="100" cy="100" r="30" fill="none" stroke="#c8d1dd"/>
+<circle cx="100" cy="100" r="7" fill="#f26a1b"/><g id="dots"></g></svg>
+<a class="btn alt" id="wa" target="_blank" rel="noopener" data-t="share"></a>
+</div>
+<div id="offers"></div>
+<div class="card hide" id="fit" style="margin-top:12px">
+<strong data-t="fit"></strong>
+<div class="chips">
+<label><input type="checkbox" class="chk"><span data-t="c1"></span></label>
+<label><input type="checkbox" class="chk"><span data-t="c2"></span></label>
+<label><input type="checkbox" class="chk"><span data-t="c3"></span></label>
+</div>
+<button type="button" class="btn" id="go" disabled data-t="dispatch"></button>
+</div></section>
+
+<section id="supplier"><h2 data-t="sup"></h2>
+<form class="card" id="supForm">
+<p data-t="noinv"></p>
+<label for="shop" data-t="shop"></label><input id="shop" required>
+<label for="sarea" data-t="area"></label><select id="sarea"><option>MIHAN</option><option>Hingna MIDC</option><option>Butibori MIDC</option><option>Kalmeshwar MIDC</option></select>
+<label data-t="types"></label>
+<div class="chips">
+<label><input type="checkbox">Bearing</label><label><input type="checkbox">Belt</label><label><input type="checkbox">Sensor</label><label><input type="checkbox">Valve</label><label><input type="checkbox">Motor</label>
+</div>
+<label for="swa">WhatsApp</label><input id="swa" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+<button class="btn" data-t="join"></button>
+<p id="joined" class="hide" role="status"><span class="demo">Demo</span> <span data-t="joined"></span></p>
+</form></section>
+
+<section><h2 data-t="trust"></h2>
+<div class="grid"><div class="card">✔️<strong data-t="t1"></strong></div><div class="card">🧾<strong data-t="t2"></strong></div><div class="card">🙈<strong data-t="t3"></strong></div></div></section>
+
+<section><h2 data-t="pilot"></h2><div class="card"><strong data-t="pl1"></strong><p data-t="pl2"></p></div></section>
+
+<section><h2 data-t="measure"></h2>
+<div class="grid"><div class="card">⏱️<strong data-t="m1"></strong></div><div class="card">🚚<strong data-t="m2"></strong></div><div class="card">✅<strong data-t="m3"></strong></div><div class="card">📉<strong data-t="m4"></strong></div></div></section>
+
+<footer><b>PartPukar</b> · MIHAN · Hingna · Butibori · Kalmeshwar<br><span data-t="foot"></span></footer>
+<a class="btn sos" href="#request" id="sos">🚨 <span data-t="sos"></span></a>
+
+<script>
+// Each entry: English | Hindi | Marathi
+const T={
+made:"Made for MIHAN and MIDC Nagpur|मिहान और MIDC नागपुर के लिए|मिहान आणि MIDC नागपूरसाठी",
+hero:"Machine stopped? The part may be just a few km away.|मशीन बंद है? पार्ट कुछ ही किमी दूर हो सकता है।|मशीन बंद आहे? पार्ट काही किमीवरच असू शकतो.",
+tagline:"Ask once, reach everyone nearby.|एक बार पूछें, आसपास सब तक पहुँचें।|एकदा विचारा, जवळच्या सर्वांपर्यंत पोहोचा.",
+need:"I need a part|मुझे पार्ट चाहिए|मला पार्ट हवा आहे",
+have:"I have parts|मेरे पास पार्ट हैं|माझ्याकडे पार्ट आहेत",
+v1:"Factory stops|फैक्ट्री रुकी|कारखाना थांबला",
+v2:"Part is hidden nearby|पार्ट पास में छिपा है|पार्ट जवळच लपलेला",
+v3:"PartPukar connects|PartPukar जोड़ता है|PartPukar जोडतो",
+v4:"Line restarts|लाइन फिर चालू|लाइन पुन्हा सुरू",
+problem:"One small part, big loss|छोटा पार्ट, बड़ा नुकसान|छोटा पार्ट, मोठे नुकसान",
+p1:"Money lost every hour|हर घंटे पैसे का नुकसान|दर तासाला पैशांचे नुकसान",
+p2:"Orders get delayed|ऑर्डर लेट होते हैं|ऑर्डर उशिरा होतात",
+p3:"Workers sit idle|मज़दूर खाली बैठते हैं|कामगार रिकामे बसतात",
+calc:"Downtime loss calculator|नुकसान कैलकुलेटर|नुकसान कॅल्क्युलेटर",
+rate:"Your loss per hour (₹)|हर घंटे नुकसान (₹)|दर तासाचे नुकसान (₹)",
+hrs:"Hours stopped|कितने घंटे बंद|किती तास बंद",
+how:"How it works|यह कैसे काम करता है|हे कसे काम करते",
+h1:"Send a photo|फोटो भेजें|फोटो पाठवा",
+h2:"Nearby suppliers are alerted|पास के सप्लायर को सूचना|जवळच्या पुरवठादारांना सूचना",
+h3:"Get offers|ऑफर पाएँ|ऑफर मिळवा",
+h4:"Check the fit|पार्ट जाँचें|पार्ट तपासा",
+h5:"Delivery|डिलीवरी|डिलिव्हरी",
+form:"Request a part|पार्ट मँगाएँ|पार्ट मागवा",
+photo:"Photo of part or label|पार्ट या लेबल का फोटो|पार्ट किंवा लेबलचा फोटो",
+part:"Part name or number (optional)|पार्ट का नाम या नंबर (वैकल्पिक)|पार्टचे नाव किंवा नंबर (ऐच्छिक)",
+speak:"Speak the name|नाम बोलें|नाव बोला",
+qty:"Quantity|संख्या|संख्या",
+urg:"How urgent?|कितना ज़रूरी?|किती तातडीचे?",
+u1:"Line stopped|लाइन बंद|लाइन बंद",
+u2:"Today|आज|आज",
+u3:"This week|इस हफ्ते|या आठवड्यात",
+area:"Area|क्षेत्र|भाग",
+phone:"Mobile number|मोबाइल नंबर|मोबाईल नंबर",
+send:"Send request (demo)|रिक्वेस्ट भेजें (डेमो)|विनंती पाठवा (डेमो)",
+dash:"Live request|लाइव रिक्वेस्ट|लाइव्ह विनंती",
+note:"Sample offers. No message is actually sent.|नमूना ऑफर। कोई संदेश असल में नहीं भेजा जाता।|नमुना ऑफर. प्रत्यक्ष संदेश पाठवला जात नाही.",
+since:"Time since request|रिक्वेस्ट के बाद का समय|विनंतीनंतरचा वेळ",
+s1:"Sent|भेजा|पाठवले",
+s2:"Offer received|ऑफर मिला|ऑफर मिळाली",
+s3:"Confirmed|पक्का|निश्चित",
+s4:"On the way|रास्ते में|वाटेत",
+share:"Share on WhatsApp yourself|खुद WhatsApp पर भेजें|स्वतः WhatsApp वर पाठवा",
+fit:"Check all before delivery|डिलीवरी से पहले सब जाँचें|डिलिव्हरीपूर्वी सर्व तपासा",
+c1:"Part number matches|पार्ट नंबर सही|पार्ट नंबर जुळतो",
+c2:"Size matches|साइज़ सही|आकार जुळतो",
+c3:"Engineer approved|इंजीनियर की मंज़ूरी|इंजिनिअरची मंजुरी",
+dispatch:"Send rider (demo)|राइडर भेजें (डेमो)|रायडर पाठवा (डेमो)",
+sup:"Supplier sign-up|सप्लायर रजिस्ट्रेशन|पुरवठादार नोंदणी",
+noinv:"No stock list upload needed. Just reply when asked.|स्टॉक लिस्ट नहीं चाहिए। पूछने पर बस जवाब दें।|स्टॉक यादी नको. विचारल्यावर फक्त उत्तर द्या.",
+shop:"Shop or company name|दुकान या कंपनी का नाम|दुकान किंवा कंपनीचे नाव",
+types:"Parts you keep|आप कौन से पार्ट रखते हैं|तुम्ही कोणते पार्ट ठेवता",
+join:"Join (demo)|जुड़ें (डेमो)|सामील व्हा (डेमो)",
+joined:"Form works. Nothing was saved or sent.|फॉर्म चलता है। कुछ सेव या भेजा नहीं गया।|फॉर्म चालतो. काहीही जतन किंवा पाठवले नाही.",
+trust:"Planned trust rules|भरोसे के प्रस्तावित नियम|विश्वासाचे प्रस्तावित नियम",
+t1:"Verified members|जाँचे हुए सदस्य|पडताळलेले सदस्य",
+t2:"GST bills|GST बिल|GST बिल",
+t3:"Buyer name hidden until a match|मैच तक खरीदार का नाम गुप्त|जुळणीपर्यंत खरेदीदाराचे नाव गुप्त",
+pilot:"Pilot plan|पायलट योजना|पायलट योजना",
+pl1:"Start: 5–10 factories, 5 dealers, 2 repair shops|शुरुआत: 5–10 फैक्ट्री, 5 डीलर, 2 रिपेयर शॉप|सुरुवात: 5–10 कारखाने, 5 डीलर, 2 दुरुस्ती दुकाने",
+pl2:"Begin in one industrial area, then grow to the others.|एक क्षेत्र से शुरू करें, फिर आगे बढ़ें।|एका भागातून सुरू करा, मग वाढवा.",
+measure:"How we measure success|सफलता कैसे मापेंगे|यश कसे मोजणार",
+m1:"Time to first offer|पहले ऑफर का समय|पहिल्या ऑफरचा वेळ",
+m2:"Delivery time|डिलीवरी का समय|डिलिव्हरीचा वेळ",
+m3:"Requests filled|पूरी हुई रिक्वेस्ट|पूर्ण झालेल्या विनंत्या",
+m4:"Downtime hours saved|बचे हुए बंद घंटे|वाचलेले बंद तास",
+foot:"Prototype for demonstration.|यह एक प्रदर्शन नमूना है।|हा प्रात्यक्षिक नमुना आहे.",
+sos:"Line stopped? Ask now|लाइन बंद? अभी पूछें|लाइन बंद? आत्ता विचारा"
+};
+const $=id=>document.getElementById(id);
+let L=0,clock,pending=[],offers=[],chosen=null;
+const t=k=>T[k].split("|")[L];
+
+function translate(){
+  L=+$("lang").value;
+  document.documentElement.lang=["en","hi","mr"][L];
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  drawOffers();
+}
+$("lang").onchange=translate;
+
+$("rate").oninput=$("hrs").oninput=()=>{
+  $("loss").textContent="₹"+(Math.max(0,$("rate").value)*Math.max(0,$("hrs").value)).toLocaleString("en-IN");
+};
+
+$("photo").onchange=e=>{
+  const f=e.target.files[0];
+  $("preview").classList.toggle("hide",!f);
+  if(f)$("preview").src=URL.createObjectURL(f);
+};
+
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Speech)$("mic").classList.add("hide");
+else $("mic").onclick=()=>{
+  const r=new Speech();
+  r.lang=["en-IN","hi-IN","mr-IN"][L];
+  r.onresult=e=>$("part").value=e.results[0][0].transcript;
+  r.start();
+};
+
+function step(n){document.querySelectorAll(".steps div").forEach((d,i)=>d.classList.toggle("on",i<n))}
+
+function drawOffers(){
+  $("offers").textContent="";
+  offers.forEach((o,i)=>{
+    const c=document.createElement("div");
+    c.className="card offer";
+    c.innerHTML=`<span class="demo">Demo</span><strong>${o.name}</strong>₹${o.price} × ${o.qty} · ${o.km} km · pickup ${o.min} min<br>`;
+    const b=document.createElement("button");
+    b.className="btn";
+    b.textContent=(chosen===i?"✓ ":"")+t("s3");
+    b.disabled=chosen!==null;
+    b.onclick=()=>{chosen=i;step(3);$("fit").classList.remove("hide");drawOffers()};
+    c.appendChild(b);
+    $("offers").appendChild(c);
+  });
+}
+
+$("req").onsubmit=e=>{
+  e.preventDefault();
+  clearInterval(clock);pending.forEach(clearTimeout);
+  offers=[];chosen=null;pending=[];
+  const part=$("part").value.trim()||"Part (see photo)",qty=$("qty").value,area=$("area").value;
+  $("summary").textContent=`${part} × ${qty} · ${area}`;
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(`PART NEEDED: ${part}, Qty ${qty}, Area ${area}. Call ${$("phone").value}`);
+  $("dash").classList.remove("hide");
+  $("fit").classList.add("hide");
+  document.querySelectorAll(".chk").forEach(c=>c.checked=false);
+  $("go").disabled=true;
+  $("dots").textContent="";
+  drawOffers();step(1);
+  const start=Date.now();
+  const tick=()=>{const s=Math.floor((Date.now()-start)/1000);$("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+  tick();clock=setInterval(tick,1000);
+  [["Demo Dealer A",450,3,20,130,70],["Demo Repair Shop B",390,6,35,60,135],["Demo Factory Store C",420,8,45,165,150]].forEach((d,i)=>{
+    pending.push(setTimeout(()=>{
+      offers.push({name:d[0],price:d[1],km:d[2],min:d[3],qty});
+      $("dots").insertAdjacentHTML("beforeend",`<circle cx="${d[4]}" cy="${d[5]}" r="6" fill="#1b7f4b"/><text x="${d[4]}" y="${d[5]-10}" font-size="11" text-anchor="middle">${d[2]} km</text>`);
+      step(chosen===null?2:3);drawOffers();
+    },2000*(i+1)));
+  });
+  $("dash").scrollIntoView();
+};
+
+document.querySelectorAll(".chk").forEach(c=>c.onchange=()=>{
+  $("go").disabled=![...document.querySelectorAll(".chk")].every(x=>x.checked);
+});
+$("go").onclick=()=>{step(4);clearInterval(clock);$("go").disabled=true};
+$("sos").onclick=()=>document.querySelector('input[name=urg][value="0"]').checked=true;
+$("supForm").onsubmit=e=>{e.preventDefault();$("joined").classList.remove("hide")};
+translate();
+</script>
+</body>
+</html>
